@@ -1,0 +1,6 @@
+smart_beehive.db
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
