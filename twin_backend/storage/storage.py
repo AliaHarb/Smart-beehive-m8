@@ -186,3 +186,57 @@ def save_actuator_state(data):
         ))
 
         return cursor.lastrowid
+# =========================
+# READ FUNCTIONS
+# =========================
+
+def _read_records(query, params=()):
+    with get_connection() as conn:
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute(query, params).fetchall()
+        return [dict(row) for row in rows]
+
+
+def get_telemetry_history(device_id="hive-01", limit=100):
+    return _read_records("""
+        SELECT * FROM telemetry_readings
+        WHERE device_id = ?
+        ORDER BY timestamp_utc DESC, id DESC
+        LIMIT ?
+    """, (device_id, limit))
+
+
+def get_sound_history(device_id="hive-01", limit=100):
+    return _read_records("""
+        SELECT * FROM sound_features
+        WHERE device_id = ?
+        ORDER BY timestamp_utc DESC, id DESC
+        LIMIT ?
+    """, (device_id, limit))
+
+
+def get_assessment_history(device_id="hive-01", limit=100):
+    return _read_records("""
+        SELECT * FROM health_assessments
+        WHERE device_id = ?
+        ORDER BY timestamp_utc DESC, id DESC
+        LIMIT ?
+    """, (device_id, limit))
+
+
+def get_alert_history(device_id="hive-01", limit=100):
+    return _read_records("""
+        SELECT * FROM alerts
+        WHERE device_id = ?
+        ORDER BY timestamp_utc DESC, id DESC
+        LIMIT ?
+    """, (device_id, limit))
+
+
+def get_actuator_history(device_id="hive-01", limit=100):
+    return _read_records("""
+        SELECT * FROM actuator_states
+        WHERE device_id = ?
+        ORDER BY timestamp_utc DESC, id DESC
+        LIMIT ?
+    """, (device_id, limit))
